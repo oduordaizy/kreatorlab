@@ -1,29 +1,19 @@
-
 "use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "./site-icons";
 
-/* -------------------------------------------------------------------------- */
-/*  Creator images                                                            */
-/* -------------------------------------------------------------------------- */
-
-// Add your creator portraits to public/images/creators/
-// Use large, high-quality vertical portraits.
 
 const creators = [
   "/creator1.jpg",
   "/creator2.jpg",
   "/creator3.jpg",
-  "/images/creators/creator4.jpg",
-  "/images/creators/creator5.jpg",
-  "/images/creators/creator6.jpg",
+  "/creator4.jpg",
+  "/creator5.jpg",
+  "/creator6.jpg",
 ];
 
-/* -------------------------------------------------------------------------- */
-/*  Content                                                                   */
-/* -------------------------------------------------------------------------- */
 
 type Audience = "business" | "influencer";
 
@@ -42,12 +32,12 @@ const content: Record<
     before: "Get ",
     highlight: "influencers",
     after: " who fit your brand.",
-    text: "Post a brief, get matched with creators your customers already follow, and agree on the work in one place.",
-    cta: "Post a brief",
+    text: "Post a campaign, get matched with creators your customers already follow, and agree on the work in one place.",
+    cta: "Post campaign",
     cards: [
       {
         dot: "bg-accent",
-        title: "New brief posted",
+        title: "New campaign posted",
         text: "Café seeking food creators",
       },
       {
@@ -98,11 +88,9 @@ function useMediaQuery(query: string) {
 
   useEffect(() => {
     const mq = window.matchMedia(query);
-
     const update = () => setMatches(mq.matches);
 
     update();
-
     mq.addEventListener("change", update);
 
     return () => mq.removeEventListener("change", update);
@@ -115,21 +103,24 @@ function useMediaQuery(query: string) {
 /*  Moving creator background                                                 */
 /* -------------------------------------------------------------------------- */
 
+// Smaller tiles + tighter gaps so the wall fills a shorter hero
+// instead of forcing the section to stay tall.
+const tileClass =
+  "h-full aspect-[3/4] shrink-0 overflow-hidden rounded-3xl";
+
 function CreatorImageWall() {
+  const reversed = [...creators].reverse();
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-20 hidden overflow-hidden md:block"
     >
-      <div className="absolute inset-0 flex flex-col justify-center gap-8 py-10">
-
+      <div className="absolute inset-0 flex flex-col gap-4 py-6">
         {/* Top row */}
-        <div className="creator-marquee flex w-max gap-8">
+        <div className="creator-marquee flex h-full min-h-0 w-max flex-1 gap-4">
           {[...creators, ...creators].map((src, i) => (
-            <div
-              key={`top-${i}`}
-              className="h-[320px] w-[230px] shrink-0 -translate-y-4 overflow-hidden rounded-[2rem] sm:h-[390px] sm:w-[280px]"
-            >
+            <div key={`top-${i}`} className={tileClass}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={src}
@@ -142,12 +133,9 @@ function CreatorImageWall() {
         </div>
 
         {/* Bottom row */}
-        <div className="creator-marquee creator-marquee-slow flex w-max gap-8">
-          {[...creators].reverse().concat([...creators].reverse()).map((src, i) => (
-            <div
-              key={`bottom-${i}`}
-              className="h-[320px] w-[230px] shrink-0 translate-y-4 overflow-hidden rounded-[2rem] sm:h-[390px] sm:w-[280px]"
-            >
+        <div className="creator-marquee creator-marquee-slow flex h-full min-h-0 w-max flex-1 gap-4">
+          {[...reversed, ...reversed].map((src, i) => (
+            <div key={`bottom-${i}`} className={tileClass}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={src}
@@ -160,11 +148,11 @@ function CreatorImageWall() {
         </div>
       </div>
 
-      {/* White wash: protects text readability */}
+      {/* Wash: protects text readability */}
       <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 via-40% to-background/35" />
 
       {/* Top and bottom fading */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background/80" />
 
       {/* Soft right-side fade */}
       <div className="absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background/40 to-transparent" />
@@ -178,22 +166,22 @@ function CreatorImageWall() {
 
 const clips = [
   {
-    src: "/videos/clip-1.mp4",
+    src: "/videos/clip1.mp4",
     poster: "/videos/clip-1.jpg",
     label: "Café × @amina",
   },
   {
-    src: "/videos/clip-2.mp4",
+    src: "/videos/clip2.mp4",
     poster: "/videos/clip-2.jpg",
     label: "Salon × @david",
   },
   {
-    src: "/videos/clip-3.mp4",
+    src: "/videos/clip3.mp4",
     poster: "/videos/clip-3.jpg",
     label: "Boutique × @wanjiru",
   },
   {
-    src: "/videos/clip-4.mp4",
+    src: "/videos/clip4.mp4",
     poster: "/videos/clip-4.jpg",
     label: "Gym × @kevin",
   },
@@ -229,11 +217,10 @@ function PhoneReel({ reduced }: { reduced: boolean }) {
   }
 
   return (
-    <div className="rounded-[2.75rem] bg-text p-2.5 shadow-2xl shadow-primary/30">
-      <div className="relative aspect-[9/19] overflow-hidden rounded-[2.2rem] bg-text">
-
+    <div className="rounded-[2.5rem] bg-text p-2 shadow-2xl shadow-primary/30">
+      <div className="relative aspect-[9/19] overflow-hidden rounded-[2rem] bg-text">
         {/* Phone notch */}
-        <div className="absolute left-1/2 top-2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-text" />
+        <div className="absolute left-1/2 top-2 z-20 h-4 w-16 -translate-x-1/2 rounded-full bg-text" />
 
         {reduced ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -266,7 +253,7 @@ function PhoneReel({ reduced }: { reduced: boolean }) {
         )}
 
         {/* Story progress bars */}
-        <div className="absolute inset-x-4 top-10 z-20 flex gap-1">
+        <div className="absolute inset-x-4 top-9 z-20 flex gap-1">
           {clips.map((c, i) => (
             <button
               key={c.src}
@@ -292,10 +279,10 @@ function PhoneReel({ reduced }: { reduced: boolean }) {
         </div>
 
         {/* Video caption */}
-        <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-gradient-to-t from-black/70 to-transparent p-4 pt-20 text-white">
+        <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-gradient-to-t from-black/70 to-transparent p-3 pt-14 text-white">
           <div>
-            <p className="text-sm font-semibold">{clip.label}</p>
-            <p className="text-xs text-white/75">Sample collab</p>
+            <p className="text-base font-semibold">{clip.label}</p>
+            <p className="text-sm text-white/75">Sample collab</p>
           </div>
 
           {!reduced && (
@@ -340,26 +327,24 @@ function PhoneReel({ reduced }: { reduced: boolean }) {
 /* -------------------------------------------------------------------------- */
 
 const buttonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 py-3 text-base font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
+// Cards sit closer to the phone so they read as part of one group.
 const cardPositions = [
-  "-left-8 top-14 sm:-left-28 [animation-delay:0s]",
-  "-right-4 top-1/2 sm:-right-28 [animation-delay:-2s]",
-  "-left-4 bottom-14 sm:-left-24 [animation-delay:-4s]",
+  "-left-6 top-12 sm:-left-20 [animation-delay:0s]",
+  "-right-4 top-1/2 sm:-right-20 [animation-delay:-2s]",
+  "-left-4 bottom-12 sm:-left-16 [animation-delay:-4s]",
 ];
 
 export default function Hero() {
   const [audience, setAudience] = useState<Audience>("business");
 
-  const reduced = useMediaQuery(
-    "(prefers-reduced-motion: reduce)"
-  );
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   const c = content[audience];
 
   return (
-    <section className="relative isolate overflow-hidden bg-background">
-
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background">
       {/* Moving creator photography */}
       {!reduced && <CreatorImageWall />}
 
@@ -371,19 +356,18 @@ export default function Hero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-background to-transparent"
+        className="absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-t from-background to-transparent"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-20 px-6 py-24 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24 lg:py-36">
-
+      {/* Padding cut roughly in half; gaps tightened so copy and phone read as one unit */}
+      <div className="mx-auto grid w-full max-w-[100rem] items-center gap-10 py-12 pl-4 pr-5 sm:pl-6 sm:pr-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pl-8 lg:pr-12 lg:py-14">
         {/* Copy */}
         <div className="relative z-10">
-
           {/* Audience switcher */}
           <div
             role="group"
             aria-label="I am a"
-            className="inline-flex rounded-full border border-primary/15 bg-white p-1 text-sm font-semibold shadow-sm"
+            className="inline-flex rounded-full border border-primary/15 bg-white p-1 text-base font-semibold shadow-sm"
           >
             {(["business", "influencer"] as const).map((a) => (
               <button
@@ -391,22 +375,20 @@ export default function Hero() {
                 type="button"
                 aria-pressed={audience === a}
                 onClick={() => setAudience(a)}
-                className={`min-h-10 rounded-full px-5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`min-h-11 rounded-full px-6 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   audience === a
                     ? "bg-primary text-white"
                     : "text-text/70 hover:text-primary"
                 }`}
               >
-                {a === "business"
-                  ? "I'm a business"
-                  : "I'm an influencer"}
+                {a === "business" ? "I'm a business" : "I'm an influencer"}
               </button>
             ))}
           </div>
 
           {/* Main heading */}
-          <div aria-live="polite" className="mt-10">
-            <h1 className="max-w-3xl font-heading text-5xl font-bold leading-[1.08] tracking-tight text-text sm:text-6xl lg:text-7xl">
+          <div aria-live="polite" className="mt-6">
+            <h1 className="max-w-3xl font-heading text-5xl font-bold leading-[1.08] tracking-tight text-text sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
               {c.before}
 
               <span className="relative inline-block">
@@ -420,13 +402,13 @@ export default function Hero() {
               {c.after}
             </h1>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-text/75 sm:text-xl">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-text/75 sm:text-xl lg:text-2xl">
               {c.text}
             </p>
           </div>
 
           {/* CTAs */}
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href={`/signup?role=${audience}`}
               className={`${buttonClass} bg-primary text-white shadow-lg shadow-primary/20 hover:bg-primary/90`}
@@ -444,14 +426,13 @@ export default function Hero() {
           </div>
 
           {/* Small trust statement */}
-          <p className="mt-10 text-sm text-text/55">
+          <p className="mt-6 text-base text-text/60">
             Made for businesses and creators building together.
           </p>
         </div>
 
         {/* Phone and floating cards */}
-        <div className="relative z-10 mx-auto w-[260px] sm:w-[290px] lg:translate-x-4">
-
+        <div className="relative z-10 mx-auto w-[240px] sm:w-[270px] lg:translate-x-2">
           <PhoneReel reduced={reduced} />
 
           {/* Floating notification cards */}
@@ -465,7 +446,7 @@ export default function Hero() {
               }`}
             >
               <div
-                className={`flex w-44 items-start gap-3 rounded-2xl border border-primary/10 bg-white/95 p-3 shadow-xl shadow-primary/10 backdrop-blur sm:w-52 ${
+                className={`flex w-48 items-start gap-3 rounded-2xl border border-primary/10 bg-white/95 p-3 shadow-xl shadow-primary/10 backdrop-blur sm:w-56 sm:p-3.5 ${
                   reduced
                     ? ""
                     : "motion-safe:animate-[fadeUp_0.4s_ease-out]"
@@ -477,13 +458,11 @@ export default function Hero() {
                 />
 
                 <div>
-                  <p className="text-sm font-semibold text-text">
+                  <p className="text-base font-semibold text-text">
                     {card.title}
                   </p>
 
-                  <p className="text-xs text-text/65">
-                    {card.text}
-                  </p>
+                  <p className="text-sm text-text/65">{card.text}</p>
                 </div>
               </div>
             </div>
